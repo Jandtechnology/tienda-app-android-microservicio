@@ -1,0 +1,46 @@
+### Listar productos
+GET http://localhost:8080/api/productos
+
+### Obtener producto por ID
+GET http://localhost:8080/api/productos/1
+
+### Crear producto
+POST http://localhost:8080/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Audífonos Bluetooth",
+  "descripcion": "Audífonos inalámbricos con estuche de carga",
+  "precio": 24990,
+  "stock": 15,
+  "categoria": "Audio",
+  "imagenUrl": "https://picsum.photos/seed/audifonos/400/300"
+}
+
+### Registrar pedido
+POST http://localhost:8080/api/pedidos
+Content-Type: application/json
+
+{
+  "nombreCliente": "Juan Pérez",
+  "correoCliente": "juan@correo.com",
+  "telefono": "912345678",
+  "direccion": "Santiago Centro",
+  "metodoPago": "Pago simulado",
+  "items": [
+    {
+      "productoId": 1,
+      "cantidad": 2
+    },
+    {
+      "productoId": 2,
+      "cantidad": 1
+    }
+  ]
+}
+
+### Listar pedidos
+GET http://localhost:8080/api/pedidos
+
+### Obtener pedido por ID
+GET http://localhost:8080/api/pedidos/1
